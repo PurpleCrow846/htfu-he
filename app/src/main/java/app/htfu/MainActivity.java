@@ -199,7 +199,7 @@ public class MainActivity extends Activity {
                 jsResult.cancel();
                 return true;
             }
-            new AlertDialog.Builder(MainActivity.this).setTitle("HTFU").setMessage(str2).setPositiveButton("OK", new DialogInterface.OnClickListener() {
+            new AlertDialog.Builder(MainActivity.this).setTitle("HTFU").setMessage(str2).setPositiveButton(Lang.t("OK"), new DialogInterface.OnClickListener() {
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
                     jsResult.confirm();
@@ -219,12 +219,12 @@ public class MainActivity extends Activity {
                 jsResult.cancel();
                 return true;
             }
-            new AlertDialog.Builder(MainActivity.this).setTitle("HTFU").setMessage(str2).setPositiveButton("OK", new DialogInterface.OnClickListener() {
+            new AlertDialog.Builder(MainActivity.this).setTitle("HTFU").setMessage(str2).setPositiveButton(Lang.t("OK"), new DialogInterface.OnClickListener() {
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
                     jsResult.confirm();
                 }
-            }).setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+            }).setNegativeButton(Lang.t("Cancel"), new DialogInterface.OnClickListener() {
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
                     jsResult.cancel();

@@ -21,6 +21,7 @@ final class Lang {
     private static final HashMap<String, String> HE = new HashMap<>();
     static {
         String[] p = {
+            "OK", "אישור", "Cancel", "ביטול",
             "Workout day", "יום אימון", "Rest day", "יום מנוחה", "Streak ", "רצף ", "Start workout", "התחלת אימון", "Open HTFU", "פתיחת HTFU",
             "Workout in progress", "אימון בתהליך", "Current set and rest countdown on the lock screen, with Set done and Skip rest buttons", "הסט הנוכחי וספירת המנוחה במסך הנעילה, עם כפתורי סיום סט ודילוג על מנוחה",
             "Set logged", "הסט נרשם", "Open HTFU for your next set.", "פתחו את HTFU לסט הבא.", "Rest · next: ", "מנוחה · הבא: ",
