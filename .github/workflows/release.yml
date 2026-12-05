@@ -11,10 +11,10 @@
 # A different key would not install over the existing app.
 name: Release APK
 
+# Hebrew fork: tag pushes do not run this; the fork's APK is signed locally and attached to the Release by hand.
+# Run it by hand only after setting the four secrets above.
 on:
-  push:
-    tags:
-      - "v[0-9]*"
+  workflow_dispatch:
 
 permissions:
   contents: write

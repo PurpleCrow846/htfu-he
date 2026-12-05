@@ -1,8 +1,9 @@
-> **HTFU עברית — a Hebrew fork of HTFU by PurpleCrow846, based on HTFU 1.13 (December 2026).**
+> **HTFU עברית — a Hebrew fork of [HTFU](https://github.com/PurpleCrow846/htfu) by PurpleCrow846, based on HTFU 1.13 (December 2026). Licensed GPL-3.0 like HTFU.**
 > Modifications in this fork:
 > - Hebrew is the main language (right-to-left layout, Hebrew text for all screens, the tour, dialogs, notifications, the widget, achievements and the share picture); English can be chosen in Settings. French is not included.
 > - Its own app id `app.htfu.he` (installs beside HTFU), label "HTFU עברית", version 1.0, its own export authority and intent actions, and Hebrew voice cues (he-IL text-to-speech).
 > - Food list: Israeli products (sold in Israel or with a 729 barcode, Hebrew names first) from Open Food Facts plus US products scanned by 10+ people, and generic foods from Tzameret (Israel Ministry of Health) instead of the Canadian Nutrient File. Search works in Hebrew and English.
+> - Metric by default on a new install (kg, cm, km; Stronglifts starts on a 20 kg bar with 2.5 kg steps). Imperial is one tap away in Settings, and data or backups from HTFU keep the units they had.
 > - Backups are compatible both ways with HTFU 1.13.
 > - Same four permissions, no internet, GPL-3.0.
 

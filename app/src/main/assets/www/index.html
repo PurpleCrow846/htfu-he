@@ -3650,7 +3650,7 @@ function load() {
   if (!s && raw && raw !== "null") { try { localStorage.setItem(KEY + "-unreadable", raw); } catch (e) {} }
   // 2.24: a fresh install (nothing saved) starts on the Iron & Blood theme. Saved data and backups keep what they had:
   // a saved state without a theme was Classic, and still is.
-  return s || Object.assign(fresh(), { look216: DEFAULT_LOOK224 });
+  return s || Object.assign(fresh(), { look216: DEFAULT_LOOK224, units: "metric" });
 }
 const DEFAULT_LOOK224 = "iron";
 function fresh() {
@@ -5490,7 +5490,7 @@ function slDefaults(unit) {
   };
 }
 function ensureSl() {
-  if (!state.sl || !state.sl.lifts) state.sl = slDefaults("lb");
+  if (!state.sl || !state.sl.lifts) state.sl = slDefaults(isMetric() ? "kg" : "lb");
   return state.sl;
 }
 function slStep(id) { return id === "dead" ? (ensureSl().unit === "kg" ? 5 : 10) : (ensureSl().unit === "kg" ? 2.5 : 5); }
