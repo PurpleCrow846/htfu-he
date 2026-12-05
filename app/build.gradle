@@ -7,13 +7,14 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "app.htfu"
+        // Hebrew fork (HTFU עברית): its own application id so it installs beside HTFU.
+        applicationId "app.htfu.he"
         minSdk 24
         // Kept at 34 on purpose: the app is tested at this level, and 35 changes how Android 15 lays out the WebView.
         targetSdk 34
         // Versions go up by .01. versionCode = major * 1000 + hundredths * 10 (1.0 -> 1000, 1.01 -> 1010, 1.02 -> 1020)
-        versionCode 1130
-        versionName "1.13"
+        versionCode 1000
+        versionName "1.0"
     }
 
     buildTypes {
@@ -43,10 +44,10 @@ android {
         checkReleaseBuilds false
     }
 
-    // The APK is named HTFU-<versionName>.apk, for example HTFU-1.13.apk.
+    // The APK is named HTFU-he-<versionName>.apk, for example HTFU-he-1.0.apk.
     applicationVariants.configureEach { variant ->
         variant.outputs.configureEach {
-            outputFileName = "HTFU-${variant.versionName}${variant.buildType.name == 'release' ? '' : '-' + variant.buildType.name}.apk"
+            outputFileName = "HTFU-he-${variant.versionName}${variant.buildType.name == 'release' ? '' : '-' + variant.buildType.name}.apk"
         }
     }
 }

@@ -21,6 +21,7 @@ public class BootReceiver extends BroadcastReceiver {
 
     @Override // android.content.BroadcastReceiver
     public void onReceive(Context context, Intent intent) {
+        Lang.init(context);
         String action;
         if (intent == null) {
             action = null;

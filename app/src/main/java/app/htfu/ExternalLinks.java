@@ -48,7 +48,7 @@ public final class ExternalLinks {
                 Uri uri = Uri.parse(url);
                 String s = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
                 if (!s.equals("http") && !s.equals("https") && !s.equals("mailto") && !s.equals("tel")) {
-                    Toast.makeText(activity, "Can't open that link.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(activity, Lang.t("Can't open that link."), Toast.LENGTH_SHORT).show();
                     return;
                 }
                 Intent intent = new Intent(Intent.ACTION_VIEW, uri);
@@ -57,9 +57,9 @@ public final class ExternalLinks {
                 try {
                     activity.startActivity(intent);
                 } catch (ActivityNotFoundException e) {
-                    Toast.makeText(activity, "No browser found to open the link.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(activity, Lang.t("No browser found to open the link."), Toast.LENGTH_LONG).show();
                 } catch (Exception e) {
-                    Toast.makeText(activity, "Can't open that link.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(activity, Lang.t("Can't open that link."), Toast.LENGTH_SHORT).show();
                 }
             }
         });

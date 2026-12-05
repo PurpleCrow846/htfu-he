@@ -26,6 +26,7 @@ public class ReminderReceiver extends BroadcastReceiver {
 
     @Override // android.content.BroadcastReceiver
     public void onReceive(Context context, Intent intent) {
+        Lang.init(context);
         String stringExtra = null;
         Notification.Builder builder;
         if (intent == null) {
@@ -47,7 +48,7 @@ public class ReminderReceiver extends BroadcastReceiver {
         ReminderScheduler.ensureChannel(context);
         if (Build.VERSION.SDK_INT < 33 || context.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == 0) {
             Intent intent2 = new Intent(context, (Class<?>) MainActivity.class);
-            intent2.setAction("app.htfu.OPEN_FROM_REMINDER");
+            intent2.setAction("app.htfu.he.OPEN_FROM_REMINDER");
             intent2.setFlags(872415232); // 2.14: NEW_TASK | CLEAR_TOP | SINGLE_TOP, so a tap reuses the open page
             PendingIntent activity = PendingIntent.getActivity(context, 7, intent2, 201326592);
             if (Build.VERSION.SDK_INT >= 26) {
@@ -57,7 +58,7 @@ public class ReminderReceiver extends BroadcastReceiver {
             }
             NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
             if (notificationManager != null) {
-                notificationManager.notify(41, builder.setSmallIcon(R.drawable.ic_stat).setContentTitle("HTFU").setContentText("Workout day. Your session is waiting.").setAutoCancel(true).setContentIntent(activity).build());
+                notificationManager.notify(41, builder.setSmallIcon(R.drawable.ic_stat).setContentTitle("HTFU").setContentText(Lang.t("Workout day. Your session is waiting.")).setAutoCancel(true).setContentIntent(activity).build());
             }
         }
         try {

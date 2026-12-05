@@ -34,7 +34,7 @@ import android.webkit.JavascriptInterface;
 public final class RestTimer {
     static final String CHANNEL_COUNT = "rest_countdown";
     static final String CHANNEL_DONE = "rest_done";
-    static final String ACTION_DONE = "app.htfu.REST_DONE";
+    static final String ACTION_DONE = "app.htfu.he.REST_DONE";
     static final int ID_COUNT = 4207;
     static final int ID_DONE = 4208;
     static final int REQ_ALARM = 4207;
@@ -48,15 +48,15 @@ public final class RestTimer {
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         if (nm.getNotificationChannel(CHANNEL_COUNT) == null) {
-            NotificationChannel c = new NotificationChannel(CHANNEL_COUNT, "Rest countdown", NotificationManager.IMPORTANCE_LOW);
-            c.setDescription("Shows the time left in your rest between sets");
+            NotificationChannel c = new NotificationChannel(CHANNEL_COUNT, Lang.t("Rest countdown"), NotificationManager.IMPORTANCE_LOW);
+            c.setDescription(Lang.t("Shows the time left in your rest between sets"));
             c.setShowBadge(false);
             c.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
             nm.createNotificationChannel(c);
         }
         if (nm.getNotificationChannel(CHANNEL_DONE) == null) {
-            NotificationChannel d = new NotificationChannel(CHANNEL_DONE, "Rest over", NotificationManager.IMPORTANCE_HIGH);
-            d.setDescription("Tells you when the rest is over and the next set is up");
+            NotificationChannel d = new NotificationChannel(CHANNEL_DONE, Lang.t("Rest over"), NotificationManager.IMPORTANCE_HIGH);
+            d.setDescription(Lang.t("Tells you when the rest is over and the next set is up"));
             d.enableVibration(true);
             d.setVibrationPattern(new long[] {0, 300, 150, 300});
             d.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
@@ -176,8 +176,8 @@ public final class RestTimer {
             String text = ctx.getSharedPreferences(PREFS, 0).getString("text", "");
             Notification.Builder b = builder(ctx, CHANNEL_DONE)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("Rest over")
-                .setContentText(text == null || text.isEmpty() ? "Time for your next set." : "Up next: " + text)
+                .setContentTitle(Lang.t("Rest over"))
+                .setContentText(text == null || text.isEmpty() ? Lang.t("Time for your next set.") : Lang.t("Up next: ") + text)
                 .setAutoCancel(true)
                 .setCategory(Notification.CATEGORY_ALARM)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)

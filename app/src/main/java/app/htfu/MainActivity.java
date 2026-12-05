@@ -89,7 +89,7 @@ public class MainActivity extends Activity {
     private int pendingLen = 8;
 
     private boolean isColdLauncher(Intent intent) {
-        if (intent == null || "app.htfu.OPEN_FROM_REMINDER".equals(intent.getAction()) || "app.htfu.START".equals(intent.getAction()) || !"android.intent.action.MAIN".equals(intent.getAction())) {
+        if (intent == null || "app.htfu.he.OPEN_FROM_REMINDER".equals(intent.getAction()) || "app.htfu.he.START".equals(intent.getAction()) || !"android.intent.action.MAIN".equals(intent.getAction())) {
             return false;
         }
         return intent.hasCategory("android.intent.category.LAUNCHER");
@@ -97,6 +97,7 @@ public class MainActivity extends Activity {
 
     @Override // android.app.Activity
     protected void onCreate(Bundle bundle) {
+        Lang.init(this);
         super.onCreate(bundle);
         try {
             ReminderScheduler.ensureChannel(this);
@@ -155,6 +156,7 @@ public class MainActivity extends Activity {
             this.web.addJavascriptInterface(new RestTimer.Bridge(this), "AndroidRest");
             this.web.addJavascriptInterface(new VoiceCues.Bridge(this), "AndroidVoice");
             this.web.addJavascriptInterface(new SessionNotify.Bridge(this), "AndroidSession");
+            this.web.addJavascriptInterface(new Lang.Bridge(this), "AndroidLang");
             SessionNotify.live = new java.lang.ref.WeakReference<>(this);
             this.web.loadUrl("file:///android_asset/www/index.html" + (bundle == null && isColdLauncher(getIntent()) ? "?splash=1" : ""));
             loadHandled();
@@ -168,7 +170,7 @@ public class MainActivity extends Activity {
                 if (pend != null) this.pendingPhotoUri = Uri.parse(pend);
             }
             Intent intent = getIntent();
-            if ("app.htfu.START".equals(intent != null ? intent.getAction() : null)) {
+            if ("app.htfu.he.START".equals(intent != null ? intent.getAction() : null)) {
                 this.pendingStartSession = true;
             } else if (!this.handledThisLaunch) {
                 this.pendingIntent = intent;
@@ -177,7 +179,7 @@ public class MainActivity extends Activity {
             TodayWidget.scheduleMidnight(this);
         } catch (Exception e) {
             Log.e(TAG, "onCreate failed", e);
-            Toast.makeText(this, "HTFU could not open.", 1).show();
+            Toast.makeText(this, Lang.t("HTFU could not open."), 1).show();
         }
     }
 
@@ -264,7 +266,7 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        if ("app.htfu.START".equals(intent != null ? intent.getAction() : null)) {
+        if ("app.htfu.he.START".equals(intent != null ? intent.getAction() : null)) {
             if (!this.pageReady) {
                 this.pendingStartSession = true;
                 return;
@@ -325,12 +327,12 @@ public class MainActivity extends Activity {
             if (data == null) {
                 final String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
                 if (stringExtra == null || stringExtra.isEmpty()) {
-                    Toast.makeText(this, "Share an HTFU file.", 1).show();
+                    Toast.makeText(this, Lang.t("Share an HTFU file."), 1).show();
                     setIntent(new Intent());
                     return;
                 }
                 if (utf8Length(stringExtra) > MAX_SHARE_BYTES) { // 2.14: bytes, same unit as the page and the file path
-                    Toast.makeText(this, "File is over 2 MB. Use a smaller backup.", 1).show();
+                    Toast.makeText(this, Lang.t("File is over 2 MB. Use a smaller backup."), 1).show();
                     setIntent(new Intent());
                     return;
                 }
@@ -339,7 +341,7 @@ public class MainActivity extends Activity {
                     contains = this.lastHandled.contains(str);
                 }
                 if (contains) {
-                    Toast.makeText(this, "Already imported.", 0).show();
+                    Toast.makeText(this, Lang.t("Already imported."), 0).show();
                     setIntent(new Intent());
                     return;
                 } else {
@@ -438,11 +440,11 @@ public class MainActivity extends Activity {
     }
 
     public /* synthetic */ void lambda$handleIncoming$2() {
-        Toast.makeText(this, "File is over 2 MB. Use a smaller backup.", 1).show();
+        Toast.makeText(this, Lang.t("File is over 2 MB. Use a smaller backup."), 1).show();
     }
 
     public /* synthetic */ void lambda$handleIncoming$3() {
-        Toast.makeText(this, "Already imported.", 0).show();
+        Toast.makeText(this, Lang.t("Already imported."), 0).show();
     }
 
     public /* synthetic */ void lambda$handleIncoming$4(String str, String str2) {
@@ -453,7 +455,7 @@ public class MainActivity extends Activity {
     }
 
     public /* synthetic */ void lambda$handleIncoming$5() {
-        Toast.makeText(this, "Could not read that file.", 1).show();
+        Toast.makeText(this, Lang.t("Could not read that file."), 1).show();
     }
 
     @Override // android.app.Activity
@@ -467,7 +469,7 @@ public class MainActivity extends Activity {
         if (i == BACKUP_CODE) {
             if (i2 != -1 || intent == null || intent.getData() == null) {
                 clearPendingBackup();
-                Toast.makeText(this, "Backup cancelled.", 0).show();
+                Toast.makeText(this, Lang.t("Backup cancelled."), 0).show();
                 return;
             } else {
                 final Uri data2 = intent.getData();
@@ -534,15 +536,15 @@ public class MainActivity extends Activity {
     }
 
     public /* synthetic */ void lambda$onActivityResult$7() {
-        Toast.makeText(this, "Backup data missing.", 0).show();
+        Toast.makeText(this, Lang.t("Backup data missing."), 0).show();
     }
 
     public /* synthetic */ void lambda$onActivityResult$8() {
-        Toast.makeText(this, "Backup saved.", 0).show();
+        Toast.makeText(this, Lang.t("Backup saved."), 0).show();
     }
 
     public /* synthetic */ void lambda$onActivityResult$9() {
-        Toast.makeText(this, "Could not save backup.", 0).show();
+        Toast.makeText(this, Lang.t("Could not save backup."), 0).show();
     }
 
     private void restorePendingBackup() {
@@ -1205,7 +1207,7 @@ public class MainActivity extends Activity {
         }
         try {
             if (canExactAlarm()) {
-                Toast.makeText(this, "Exact alarms are already allowed for HTFU.", 0).show();
+                Toast.makeText(this, Lang.t("Exact alarms are already allowed for HTFU."), 0).show();
                 lambda$tellExactAlarm$17(true);
                 return;
             }
@@ -1216,10 +1218,10 @@ public class MainActivity extends Activity {
                 Log.w(TAG, "exact alarm settings not available", th);
                 try {
                     startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", parse));
-                    Toast.makeText(this, "Open \"Alarms & reminders\" and allow it for HTFU.", 1).show();
+                    Toast.makeText(this, Lang.t("Open \"Alarms & reminders\" and allow it for HTFU."), 1).show();
                 } catch (Throwable th2) {
                     Log.w(TAG, "app settings not available", th2);
-                    Toast.makeText(this, "Open Settings > Apps > HTFU > Alarms & reminders and allow it.", 1).show();
+                    Toast.makeText(this, Lang.t("Open Settings > Apps > HTFU > Alarms & reminders and allow it."), 1).show();
                 }
             }
         } catch (Throwable th3) {
@@ -1401,7 +1403,7 @@ public class MainActivity extends Activity {
             return true;
         }
         if (!startPicker()) {
-            Toast.makeText(this, "No app found to choose a photo.", 1).show();
+            Toast.makeText(this, Lang.t("No app found to choose a photo."), 1).show();
             finishFileChooser(null);
         }
         return true;
@@ -1456,17 +1458,17 @@ public class MainActivity extends Activity {
             return true;
         } catch (ActivityNotFoundException e) {
             this.cameraUri = null;
-            Toast.makeText(this, "No camera app found. Use Choose photo instead.", 1).show();
+            Toast.makeText(this, Lang.t("No camera app found. Use Choose photo instead."), 1).show();
             return false;
         } catch (SecurityException e) {
             this.cameraUri = null;
             Log.e(TAG, "camera blocked", e);
-            Toast.makeText(this, "The camera could not be opened. Use Choose photo instead.", 1).show();
+            Toast.makeText(this, Lang.t("The camera could not be opened. Use Choose photo instead."), 1).show();
             return false;
         } catch (Exception e) {
             this.cameraUri = null;
             Log.e(TAG, "camera failed", e);
-            Toast.makeText(this, "The camera could not be opened. Use Choose photo instead.", 1).show();
+            Toast.makeText(this, Lang.t("The camera could not be opened. Use Choose photo instead."), 1).show();
             return false;
         }
     }
@@ -1481,7 +1483,7 @@ public class MainActivity extends Activity {
                     if (f != null && f.isFile() && f.length() > 0) {
                         result = new Uri[]{out};
                     } else {
-                        Toast.makeText(this, "The camera did not return a photo.", 0).show();
+                        Toast.makeText(this, Lang.t("The camera did not return a photo."), 0).show();
                     }
                 } else if (intent != null) {
                     ClipData clip = intent.getClipData();

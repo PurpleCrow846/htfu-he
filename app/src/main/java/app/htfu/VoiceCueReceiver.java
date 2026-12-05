@@ -20,6 +20,7 @@ import android.os.Looper;
 public final class VoiceCueReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context ctx, Intent intent) {
+        Lang.init(ctx);
         if (intent == null || !VoiceCues.ACTION.equals(intent.getAction())) return;
         String text = intent.getStringExtra("text");
         if (text == null || text.isEmpty()) return;

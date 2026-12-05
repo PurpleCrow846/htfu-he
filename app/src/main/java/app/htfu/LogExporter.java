@@ -43,7 +43,7 @@ public class LogExporter {
             FileOutputStream fileOutputStream = new FileOutputStream(file2);
             fileOutputStream.write(str.getBytes("UTF-8"));
             fileOutputStream.close();
-            Uri parse = Uri.parse("content://app.htfu.export/" + file2.getName());
+            Uri parse = Uri.parse("content://" + ExportProvider.AUTHORITY + "/" + file2.getName());
             Intent intent = new Intent("android.intent.action.SEND");
             intent.setType(file2.getName().endsWith(".csv") ? "text/csv" : "application/json");
             intent.putExtra("android.intent.extra.STREAM", parse);
@@ -61,7 +61,7 @@ public class LogExporter {
             mainActivity.startActivity(Intent.createChooser(intent, str3));
         } catch (Exception e) {
             Log.e(TAG, "shareJson failed", e);
-            Toast.makeText(mainActivity, "Could not share.", 0).show();
+            Toast.makeText(mainActivity, Lang.t("Could not share."), 0).show();
         }
     }
 
@@ -106,7 +106,7 @@ public class LogExporter {
         try {
             byte[] data = android.util.Base64.decode(stripDataUrl(base64Png), android.util.Base64.DEFAULT);
             File f = writePng(new File(mainActivity.getCacheDir(), "exports"), name, data);
-            Uri uri = Uri.parse("content://app.htfu.export/" + f.getName());
+            Uri uri = Uri.parse("content://" + ExportProvider.AUTHORITY + "/" + f.getName());
             Intent intent = new Intent("android.intent.action.SEND");
             intent.setType("image/png");
             intent.putExtra("android.intent.extra.STREAM", uri);
@@ -118,7 +118,7 @@ public class LogExporter {
             mainActivity.startActivity(Intent.createChooser(intent, (title == null || title.isEmpty()) ? "Share" : title));
         } catch (Exception e) {
             Log.e(TAG, "sharePng failed", e);
-            Toast.makeText(mainActivity, "Could not share the picture.", 0).show();
+            Toast.makeText(mainActivity, Lang.t("Could not share the picture."), 0).show();
         }
     }
 
@@ -136,7 +136,7 @@ public class LogExporter {
             FileOutputStream fileOutputStream = new FileOutputStream(file2);
             fileOutputStream.write(xlsx(jSONArray));
             fileOutputStream.close();
-            Uri parse = Uri.parse("content://app.htfu.export/" + file2.getName());
+            Uri parse = Uri.parse("content://" + ExportProvider.AUTHORITY + "/" + file2.getName());
             Intent intent = new Intent("android.intent.action.SEND");
             intent.setType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
             intent.putExtra("android.intent.extra.STREAM", parse);
@@ -145,7 +145,7 @@ public class LogExporter {
             mainActivity.startActivity(Intent.createChooser(intent, "Export log"));
         } catch (Exception e) {
             Log.e(TAG, "export failed", e);
-            Toast.makeText(mainActivity, "Could not export the log.", 0).show();
+            Toast.makeText(mainActivity, Lang.t("Could not export the log."), 0).show();
         }
     }
 
@@ -173,7 +173,7 @@ public class LogExporter {
             mainActivity.startActivityForResult(intent, 45);
         } catch (Exception e) {
             Log.e(TAG, "backup failed", e);
-            Toast.makeText(mainActivity, "Could not create backup.", 0).show();
+            Toast.makeText(mainActivity, Lang.t("Could not create backup."), 0).show();
         }
     }
 

@@ -18,6 +18,7 @@ import android.content.Intent;
 public class RestDoneReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
+        Lang.init(context);
         if (intent == null || !RestTimer.ACTION_DONE.equals(intent.getAction())) return;
         RestTimer.done(context);
     }

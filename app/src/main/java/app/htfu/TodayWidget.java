@@ -33,18 +33,20 @@ import org.json.JSONObject;
  * the page sends ("accent", "onAccent"). Older pages that send neither still work.
  */
 public class TodayWidget extends AppWidgetProvider {
-    static final String ACTION_MIDNIGHT = "app.htfu.WIDGET_MIDNIGHT";
-    static final String ACTION_START = "app.htfu.START";
+    static final String ACTION_MIDNIGHT = "app.htfu.he.WIDGET_MIDNIGHT";
+    static final String ACTION_START = "app.htfu.he.START";
     static final String KEY = "summary";
     static final String PREFS = "htfu-widget";
 
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
+        Lang.init(context);
         for (int id : ids) update(context, manager, id);
     }
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        Lang.init(context);
         super.onReceive(context, intent);
         if (ACTION_MIDNIGHT.equals(intent == null ? null : intent.getAction())) {
             AppWidgetManager m = AppWidgetManager.getInstance(context);
@@ -88,7 +90,7 @@ public class TodayWidget extends AppWidgetProvider {
         } catch (Exception e) {
             o = null;
         }
-        String line = workoutDay ? (session.isEmpty() ? "Workout day" : session) : "Rest day";
+        String line = workoutDay ? (session.isEmpty() ? Lang.t("Workout day") : session) : Lang.t("Rest day");
         // 2.16: themed colours from the page (bg/ink/sub); Classic and older pages send none, so the old colours stay
         int bg = color(o, "bg", dark ? 0xFF14120E : 0xFFF6F1E8);
         int ink = color(o, "ink", dark ? 0xFFF4EFE6 : 0xFF1C1915);
@@ -101,7 +103,7 @@ public class TodayWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.widget_plan, plan);
         v.setTextViewText(R.id.widget_detail, line);
         v.setTextViewText(R.id.widget_list, workoutDay ? detail : "");
-        v.setTextViewText(R.id.widget_streak, "Streak " + streak);
+        v.setTextViewText(R.id.widget_streak, Lang.t("Streak ") + streak);
         v.setInt(R.id.widget_root, "setBackgroundColor", bg);
         v.setTextColor(R.id.widget_plan, ink);
         v.setTextColor(R.id.widget_detail, sub);
@@ -109,7 +111,7 @@ public class TodayWidget extends AppWidgetProvider {
         v.setTextColor(R.id.widget_streak, accentText);
         v.setInt(R.id.widget_start, "setBackgroundColor", accent);
         v.setTextColor(R.id.widget_start, onAccent);
-        v.setTextViewText(R.id.widget_start, workoutDay ? "Start workout" : "Open HTFU");
+        v.setTextViewText(R.id.widget_start, workoutDay ? Lang.t("Start workout") : Lang.t("Open HTFU"));
 
         Intent start = new Intent(context, MainActivity.class);
         start.setAction(ACTION_START);

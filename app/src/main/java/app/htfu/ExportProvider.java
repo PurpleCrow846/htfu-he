@@ -23,7 +23,7 @@ import java.util.List;
 
 /* loaded from: classes.dex */
 public class ExportProvider extends ContentProvider {
-    static final String AUTHORITY = "app.htfu.export";
+    static final String AUTHORITY = "app.htfu.he.export";
 
     /**
      * 2.14: an export file must resolve (after "..", "%2F" and symlinks) to a direct child of

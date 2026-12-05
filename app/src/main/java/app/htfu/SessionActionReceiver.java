@@ -18,6 +18,7 @@ import android.content.Intent;
 public class SessionActionReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
+        Lang.init(context);
         if (intent == null || !SessionNotify.ACTION.equals(intent.getAction())) return;
         SessionNotify.onAction(context, intent.getStringExtra("act"), intent.getStringExtra("token"));
     }

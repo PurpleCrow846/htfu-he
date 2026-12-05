@@ -46,7 +46,7 @@ import java.util.Map;
  */
 public final class VoiceCues {
     static final String TAG = "HTFU-voice";
-    static final String ACTION = "app.htfu.VOICE_CUE";
+    static final String ACTION = "app.htfu.he.VOICE_CUE";
     static final String PREFS = "htfu-voice";
     static final int MAX_CUES = 64;
 
@@ -71,6 +71,7 @@ public final class VoiceCues {
     }
 
     static synchronized void init(Context ctx) {
+        Lang.init(ctx);
         if (tts != null || failed) return;
         final Context app = ctx.getApplicationContext();
         tts = new TextToSpeech(app, status -> {
@@ -83,8 +84,13 @@ public final class VoiceCues {
                     return;
                 }
                 try {
-                    Locale loc = Locale.getDefault();
-                    int r = tts.setLanguage(loc);
+                    // Hebrew fork: speak with a Hebrew voice (he-IL, older engines use "iw"), falling back to the phone locale, then US English.
+                    int r = TextToSpeech.LANG_NOT_SUPPORTED;
+                    if (Lang.he()) {
+                        r = tts.setLanguage(new Locale("he", "IL"));
+                        if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) r = tts.setLanguage(new Locale("iw", "IL"));
+                    }
+                    if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) r = tts.setLanguage(Locale.getDefault());
                     if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) tts.setLanguage(Locale.US);
                     if (Build.VERSION.SDK_INT >= 21) {
                         Voice cur = tts.getVoice();

@@ -26,7 +26,7 @@ import java.util.Date;
 
 /* loaded from: classes.dex */
 public class ReminderScheduler {
-    static final String ACTION = "app.htfu.REMIND";
+    static final String ACTION = "app.htfu.he.REMIND";
     static final String CHANNEL = "workouts";
     static final long GRACE_MS = 60000;
     static final String NOW_PREFIX = "Reminder going off now";
@@ -306,8 +306,8 @@ public class ReminderScheduler {
             return;
         }
         NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
-        NotificationChannel notificationChannel = new NotificationChannel(CHANNEL, "Workout reminders", 4);
-        notificationChannel.setDescription("Reminds you on the days you set in HTFU");
+        NotificationChannel notificationChannel = new NotificationChannel(CHANNEL, Lang.t("Workout reminders"), 4);
+        notificationChannel.setDescription(Lang.t("Reminds you on the days you set in HTFU"));
         notificationManager.createNotificationChannel(notificationChannel);
     }
 
@@ -318,7 +318,7 @@ public class ReminderScheduler {
             return;
         }
         Intent intent = new Intent(context, (Class<?>) MainActivity.class);
-        intent.setAction("app.htfu.OPEN_FROM_REMINDER");
+        intent.setAction("app.htfu.he.OPEN_FROM_REMINDER");
         intent.setFlags(872415232); // 2.14: NEW_TASK | CLEAR_TOP | SINGLE_TOP, so a tap reuses the open page
         PendingIntent activity = PendingIntent.getActivity(context, 7, intent, 201326592);
         NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");

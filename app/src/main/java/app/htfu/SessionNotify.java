@@ -43,7 +43,7 @@ import java.lang.ref.WeakReference;
  */
 public final class SessionNotify {
     static final String CHANNEL = "workout_session";
-    static final String ACTION = "app.htfu.SESSION_ACTION";
+    static final String ACTION = "app.htfu.he.SESSION_ACTION";
     static final int ID = 4217;
     static final int REQ_DONE = 4218;
     static final int REQ_SKIP = 4219;
@@ -62,8 +62,8 @@ public final class SessionNotify {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null || nm.getNotificationChannel(CHANNEL) != null) return;
-        NotificationChannel c = new NotificationChannel(CHANNEL, "Workout in progress", NotificationManager.IMPORTANCE_LOW);
-        c.setDescription("Current set and rest countdown on the lock screen, with Set done and Skip rest buttons");
+        NotificationChannel c = new NotificationChannel(CHANNEL, Lang.t("Workout in progress"), NotificationManager.IMPORTANCE_LOW);
+        c.setDescription(Lang.t("Current set and rest countdown on the lock screen, with Set done and Skip rest buttons"));
         c.setShowBadge(false);
         c.setSound(null, null);
         c.enableVibration(false);
@@ -151,11 +151,11 @@ public final class SessionNotify {
             .setContentIntent(openIntent(ctx));
         if (plan.length() > 0) b.setSubText(plan);
         if (logged) {
-            b.setContentTitle("Set logged")
-             .setContentText("Open HTFU for your next set.")
+            b.setContentTitle(Lang.t("Set logged"))
+             .setContentText(Lang.t("Open HTFU for your next set."))
              .setShowWhen(false);
         } else {
-            b.setContentTitle(rest ? "Rest · next: " + title : title).setContentText(text);
+            b.setContentTitle(rest ? Lang.t("Rest · next: ") + title : title).setContentText(text);
             if (rest) {
                 b.setWhen(endAt).setShowWhen(true).setUsesChronometer(true);
                 if (Build.VERSION.SDK_INT >= 24) b.setChronometerCountDown(true);

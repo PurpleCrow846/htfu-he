@@ -1,3 +1,11 @@
+> **HTFU עברית — a Hebrew fork of HTFU by PurpleCrow846, based on HTFU 1.13 (December 2026).**
+> Modifications in this fork:
+> - Hebrew is the main language (right-to-left layout, Hebrew text for all screens, the tour, dialogs, notifications, the widget, achievements and the share picture); English can be chosen in Settings. French is not included.
+> - Its own app id `app.htfu.he` (installs beside HTFU), label "HTFU עברית", version 1.0, its own export authority and intent actions, and Hebrew voice cues (he-IL text-to-speech).
+> - Food list: Israeli products (sold in Israel or with a 729 barcode, Hebrew names first) from Open Food Facts plus US products scanned by 10+ people, and generic foods from Tzameret (Israel Ministry of Health) instead of the Canadian Nutrient File. Search works in Hebrew and English.
+> - Backups are compatible both ways with HTFU 1.13.
+> - Same four permissions, no internet, GPL-3.0.
+
 # HTFU
 
 HTFU is an offline workout tracker for Android. Pick a program (Stronglifts 5x5, 100 Pushups, Couch to 5K, 5/3/1, military and first-responder fitness tests, and many more) or build your own, log every set, and watch your numbers go up.
@@ -15,7 +23,7 @@ HTFU is an offline workout tracker for Android. Pick a program (Stronglifts 5x5,
 - Plate calculator and % of 1RM calculator, exercise how-to guides
 - Charts, personal bests, streaks, a calendar and achievements
 - Body weight, measurements and optional progress photos
-- Nutrition: a food log by meal with an offline food list (Canadian products first) and an offline barcode reader, your own foods, calorie and macro targets from your profile and goal, and daily, weekly and macro charts
+- Nutrition: a food log by meal with an offline food list (Israeli products first in this fork) and an offline barcode reader, your own foods, calorie and macro targets from your profile and goal, and daily, weekly and macro charts
 - Workout-day reminders (re-armed after a reboot) and a home-screen widget
 - Backup and restore to a single file; Excel and CSV export; share plans and sessions with friends as files
 - Imperial or metric units, six themes and a high-contrast colour scheme
@@ -60,8 +68,9 @@ apksigner sign --ks my.jks --out HTFU-1.13-signed.apk app/build/outputs/apk/rele
 
 The Nutrition tab works fully offline. Its food list is built into the page and the barcode is read from a photo on the phone (the camera app takes the photo; HTFU has no camera permission). Barcode photos are not saved.
 
-- **Open Food Facts** (<https://world.openfoodfacts.org/>): packaged foods. Contains information from Open Food Facts, made available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/); individual contents under the [Database Contents License](https://opendatacommons.org/licenses/dbcl/1-0/). HTFU 1.10 uses the 1 December 2026 export, reduced to name, brand, barcode, calories, protein, fat, carbohydrate, sugars and serving size for products sold in Canada plus US products scanned by at least two people. The reduced list is a derivative database shared under the same ODbL terms (the `foodcat110` block inside `index.html`).
-- **Canadian Nutrient File 2015** (Health Canada, <https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/nutrient-data.html>): generic and whole foods. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
+- **Open Food Facts** (<https://world.openfoodfacts.org/>): packaged foods. Contains information from Open Food Facts, made available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/); individual contents under the [Database Contents License](https://opendatacommons.org/licenses/dbcl/1-0/). The Hebrew fork uses the 5 December 2026 export, reduced to name (Hebrew and English), brand, barcode, calories, protein, fat, carbohydrate, sugars and serving size for products tagged as sold in Israel or with a 729 barcode, plus US products scanned by at least ten people. The reduced list is a derivative database shared under the same ODbL terms (the `foodcat110` block inside `index.html`).
+- **Tzameret** (צמרת, Israel Ministry of Health, via data.gov.il, <https://data.gov.il/dataset/nutrition-database>): generic and whole foods and their household measures. Used under the data.gov.il open data licence, which allows copying, distribution, derivative works and commercial use with credit to the source. Source: Israel Ministry of Health, Tzameret national nutrition database.
+- The food list can be rebuilt with `tools/refresh_food_he.sh` (Open Food Facts exports and the data.gov.il datastore API).
 
 Food values are a guide; labels vary and Open Food Facts is filled in by volunteers, so some barcodes are missing.
 
