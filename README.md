@@ -1,7 +1,7 @@
-> **HTFU עברית — a Hebrew fork of [HTFU](https://github.com/PurpleCrow846/htfu) by PurpleCrow846, based on HTFU 1.21 (December 2026). Licensed GPL-3.0 like HTFU.**
+> **HTFU עברית — a Hebrew fork of [HTFU](https://github.com/PurpleCrow846/htfu) by PurpleCrow846, based on HTFU 1.22 (December 2026). Licensed GPL-3.0 like HTFU.**
 > Modifications in this fork:
 > - Hebrew is the main language (right-to-left layout, Hebrew text for all screens, the tour, dialogs, notifications, the widget, achievements and the share picture); English can be chosen in Settings. French is not included.
-> - Its own app id `app.htfu.he` (installs beside HTFU), label "HTFU עברית", version 1.01, its own export authority and intent actions, and Hebrew voice cues (he-IL text-to-speech).
+> - Its own app id `app.htfu.he` (installs beside HTFU), label "HTFU עברית", version 1.02, its own export authority and intent actions, and Hebrew voice cues (he-IL text-to-speech).
 > - Food list: Israeli products (sold in Israel or with a 729 barcode, Hebrew names first) from Open Food Facts plus US products scanned by 10+ people, and generic foods from Tzameret (Israel Ministry of Health) instead of the Canadian Nutrient File. Search works in Hebrew and English.
 > - Metric by default on a new install (kg, cm, km; Stronglifts starts on a 20 kg bar with 2.5 kg steps). Imperial is one tap away in Settings, and data or backups from HTFU keep the units they had.
 > - Backups are compatible both ways with HTFU.
@@ -57,13 +57,13 @@ echo "sdk.dir=/path/to/Android/Sdk" > local.properties   # or set ANDROID_HOME
 ./gradlew assembleRelease
 ```
 
-The unsigned APK is written to `app/build/outputs/apk/release/HTFU-he-1.01.apk`. Sign it with your own key:
+The unsigned APK is written to `app/build/outputs/apk/release/HTFU-he-1.02.apk`. Sign it with your own key:
 
 ```sh
-apksigner sign --ks my.jks --out HTFU-he-1.01-signed.apk app/build/outputs/apk/release/HTFU-he-1.01.apk
+apksigner sign --ks my.jks --out HTFU-he-1.02-signed.apk app/build/outputs/apk/release/HTFU-he-1.02.apk
 ```
 
-`./gradlew assembleDebug` builds a debug-signed `HTFU-he-1.01-debug.apk` you can install directly.
+`./gradlew assembleDebug` builds a debug-signed `HTFU-he-1.02-debug.apk` you can install directly.
 
 ## Food data
 
