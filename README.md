@@ -1,10 +1,10 @@
-> **HTFU עברית — a Hebrew fork of [HTFU](https://github.com/PurpleCrow846/htfu) by PurpleCrow846, based on HTFU 1.13 (December 2026). Licensed GPL-3.0 like HTFU.**
+> **HTFU עברית — a Hebrew fork of [HTFU](https://github.com/PurpleCrow846/htfu) by PurpleCrow846, based on HTFU 1.21 (December 2026). Licensed GPL-3.0 like HTFU.**
 > Modifications in this fork:
 > - Hebrew is the main language (right-to-left layout, Hebrew text for all screens, the tour, dialogs, notifications, the widget, achievements and the share picture); English can be chosen in Settings. French is not included.
-> - Its own app id `app.htfu.he` (installs beside HTFU), label "HTFU עברית", version 1.0, its own export authority and intent actions, and Hebrew voice cues (he-IL text-to-speech).
+> - Its own app id `app.htfu.he` (installs beside HTFU), label "HTFU עברית", version 1.01, its own export authority and intent actions, and Hebrew voice cues (he-IL text-to-speech).
 > - Food list: Israeli products (sold in Israel or with a 729 barcode, Hebrew names first) from Open Food Facts plus US products scanned by 10+ people, and generic foods from Tzameret (Israel Ministry of Health) instead of the Canadian Nutrient File. Search works in Hebrew and English.
 > - Metric by default on a new install (kg, cm, km; Stronglifts starts on a 20 kg bar with 2.5 kg steps). Imperial is one tap away in Settings, and data or backups from HTFU keep the units they had.
-> - Backups are compatible both ways with HTFU 1.13.
+> - Backups are compatible both ways with HTFU.
 > - Same four permissions, no internet, GPL-3.0.
 
 # HTFU
@@ -25,7 +25,7 @@ HTFU is an offline workout tracker for Android. Pick a program (Stronglifts 5x5,
 - Charts, personal bests, streaks, a calendar and achievements
 - Body weight, measurements and optional progress photos
 - Nutrition: a food log by meal with an offline food list (Israeli products first in this fork) and an offline barcode reader, your own foods, calorie and macro targets from your profile and goal, and daily, weekly and macro charts
-- Workout-day reminders (re-armed after a reboot) and a home-screen widget
+- Workout-day reminders (re-armed after a reboot) and home-screen widgets (HTFU Workouts and HTFU Nutrition)
 - Backup and restore to a single file; Excel and CSV export; share plans and sessions with friends as files
 - Imperial or metric units, six themes and a high-contrast colour scheme
 
@@ -51,19 +51,19 @@ The same page also runs as a web app at <https://htfu.app/>.
 Requirements: JDK 17 and the Android SDK (platform 34, build-tools 34.0.0).
 
 ```sh
-git clone https://github.com/PurpleCrow846/htfu.git
-cd htfu
+git clone https://github.com/PurpleCrow846/htfu-he.git
+cd htfu-he
 echo "sdk.dir=/path/to/Android/Sdk" > local.properties   # or set ANDROID_HOME
 ./gradlew assembleRelease
 ```
 
-The unsigned APK is written to `app/build/outputs/apk/release/HTFU-1.13.apk`. Sign it with your own key:
+The unsigned APK is written to `app/build/outputs/apk/release/HTFU-he-1.01.apk`. Sign it with your own key:
 
 ```sh
-apksigner sign --ks my.jks --out HTFU-1.13-signed.apk app/build/outputs/apk/release/HTFU-1.13.apk
+apksigner sign --ks my.jks --out HTFU-he-1.01-signed.apk app/build/outputs/apk/release/HTFU-he-1.01.apk
 ```
 
-`./gradlew assembleDebug` builds a debug-signed `HTFU-1.13-debug.apk` you can install directly.
+`./gradlew assembleDebug` builds a debug-signed `HTFU-he-1.01-debug.apk` you can install directly.
 
 ## Food data
 

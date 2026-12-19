@@ -35,7 +35,7 @@ final class Lang {
             "The camera could not be opened. Use Choose photo instead.", "לא הצלחנו לפתוח את המצלמה. השתמשו ב\"בחירת תמונה\".", "The camera did not return a photo.", "המצלמה לא החזירה תמונה.",
             "Rest countdown", "ספירת מנוחה", "Shows the time left in your rest between sets", "מציג את זמן המנוחה שנשאר בין סטים", "Rest over", "המנוחה הסתיימה",
             "Tells you when the rest is over and the next set is up", "מודיע כשהמנוחה הסתיימה והסט הבא מחכה", "Time for your next set.", "הגיע הזמן לסט הבא.", "Up next: ", "הבא בתור: ",
-            "Workout reminders", "תזכורות אימון", "Reminds you on the days you set in HTFU", "מזכיר לכם בימים שקבעתם ב-HTFU", "Workout day. Your session is waiting.", "יום אימון. האימון שלכם מחכה."
+            "Workout reminders", "תזכורות אימון", "Reminds you on the days you set in HTFU", "מזכיר לכם בימים שקבעתם ב-HTFU", "Workout day. Your session is waiting.", "יום אימון. האימון שלכם מחכה.", "HTFU Workouts", "HTFU אימונים", "HTFU Nutrition", "HTFU תזונה", "Nutrition · Today", "תזונה · היום", "No food logged today", "לא נרשם מזון היום", "No food logged yet", "עדיין לא נרשם מזון", "kcal eaten today", "קק״ל נאכלו היום", "kcal left of", "קק״ל נותרו מתוך", "kcal over", "קק״ל מעל", "Protein", "חלבון", "Fat", "שומן", "Carbs", "פחמימות", "Calories from protein", "קלוריות מחלבון", "No app found to choose a file.", "לא נמצאה אפליקציה לבחירת קובץ.", "Choose the Strong CSV", "בחירת קובץ CSV של Strong", "Add food", "הוספת מזון", "Scan barcode", "סריקת ברקוד", "g", "ג׳", "fat", "שומן", "carbs", "פחמימות", "kcal", "קק״ל"
         };
         for (int i = 0; i + 1 < p.length; i += 2) HE.put(p[i], p[i + 1]);
     }

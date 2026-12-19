@@ -3,7 +3,7 @@
     android:id="@+id/widget_root"
     android:orientation="vertical"
     android:background="#14120e"
-    android:padding="12dp"
+    android:padding="10dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
     <TextView
@@ -47,7 +47,7 @@
     <Button
         android:id="@+id/widget_start"
         android:textSize="14sp"
-        android:minHeight="48dp"
+        android:minHeight="44dp"
         android:background="#e85d04"
         android:textColor="#1a0e05"
         android:layout_width="match_parent"

@@ -1,6 +1,4 @@
-New: a guided start for new users.
-- After you enter your numbers, HTFU asks if you're a beginner or experienced.
-- Experienced, or not sure: go straight to the full plan list.
-- Beginner: pick one or more goals (get stronger, build muscle, lose fat, start running, train at home, move better) and get 2 to 4 suggested plans, each with a one-line reason. Start one, read its overview, or see all plans.
-- Every step has a Back button.
-If you're already set up, nothing changes.
+HTFU Hebrew 1.01 brings the Hebrew app up to HTFU 1.21.
+- Everything new in HTFU 1.14 to 1.21: Strong CSV import, personal records, new themes, the Nutrition widget, the 5-tab layout with Settings gear, glance strip and Plans hub, Plan Builder, updated tour and What's new, and ml for drinks.
+- Hebrew and right-to-left layout throughout; English is still available in Settings.
+- Israeli food list: chocolate milk, drinks and oils use ml, solids use grams.
